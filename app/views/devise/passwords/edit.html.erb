@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reset Password - BinaryLab HR</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background-color: #0e1732;
+      font-family: 'Courier New', Courier, monospace;
+      color: #fff;
+      position: relative;
+    }
+
+    .reset-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: #131b36;
+      padding: 40px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    }
+
+    .reset-container h2 {
+      color: #ff2e6f;
+      font-size: 28px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    label {
+      color: #d6d6d6;
+      font-size: 14px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      background-color: #1f294a;
+      border: 1px solid #ff2e6f;
+      border-radius: 6px;
+      color: #fff;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #ff2e6f;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #e82a64;
+    }
+
+    .link {
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .link a {
+      color: #ccc;
+      font-size: 13px;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="reset-container">
+    <h2>Reset your password</h2>
+
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+      <%= f.hidden_field :reset_password_token %>
+
+      <div>
+        <%= f.label :email %>
+        <%= f.email_field :email, autocomplete: "email" %>
+      </div>
+
+      <div>
+        <%= f.label :password %>
+        <%= f.password_field :password, autocomplete: "new-password" %>
+      </div>
+
+      <div>
+        <%= f.label :password_confirmation %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+      </div>
+
+      <div>
+        <%= f.submit "Change my password" %>
+      </div>
+    <% end %>
+
+    <div class="link">
+      <%= link_to "Back to login", new_session_path(resource_name) %>
+    </div>
+  </div>
+</body>
+</html>

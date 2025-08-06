@@ -1,0 +1,158 @@
+<% content_for :title, "Projects" %>
+<style>
+  /* Paste your full theme CSS here or link your shared stylesheet */
+  body {
+    background-color: #000 !important;
+    margin: 0; padding: 0;
+    font-family: 'Courier New', Courier, monospace;
+    color: #fff;
+  }
+  .users-container {
+    background-color: #000 !important;
+    padding: 30px 40px;
+    border-radius: 12px;
+    max-width: 1200px;
+    margin: 40px auto;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+  }
+  .users-container h2 {
+    color: #ff2e6f;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+  .btn-new-leave {
+    background-color: #28a745;
+    border: none;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    text-decoration: none;
+  }
+  .btn-new-leave:hover {
+    background-color: #218838;
+  }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    background-color: #000 !important;
+  }
+  thead tr {
+    background-color: #ff2e6f;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+  thead th {
+    padding: 12px 15px;
+    text-align: left;
+    border: none;
+  }
+  tbody tr {
+    background-color: #111 !important;
+    color: #fff;
+    transition: background-color 0.3s ease;
+    border-radius: 8px;
+  }
+  tbody tr:hover {
+    background-color: rgba(255, 46, 111, 0.2) !important;
+  }
+  tbody td {
+    padding: 14px 15px;
+    vertical-align: middle;
+    border: none;
+  }
+  .action-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+  }
+  .btn-edit, .btn-delete {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.3s ease;
+    font-family: 'Courier New', monospace;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-edit {
+    background-color: #ff2e6f;
+  }
+  .btn-edit:hover {
+    background-color: #e82a64;
+  }
+  .btn-delete {
+    background-color: #cc224e;
+  }
+  .btn-delete:hover {
+    background-color: #a31a3e;
+  }
+</style>
+
+<div class="users-container">
+  <h2>Projects</h2>
+
+  <% if current_user.admin? %>
+    <%= link_to new_project_path, class: "btn-new-leave" do %>
+      <i class="bi bi-plus-circle"></i>Add New Project
+    <% end %>
+  <% end %>
+
+  <div class="table-responsive" style="margin-top: 20px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Project Name</th>
+          <th>Description</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Status</th>
+          <% if current_user.admin? %>
+            <th style="text-align:center;">Actions</th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% @projects.each do |project| %>
+          <tr>
+            <td><%= project.name || "N/A" %></td>
+            <td><%= project.respond_to?(:description) && project.description.present? ? truncate(project.description, length: 100) : "N/A" %></td>
+            <td><%= project.respond_to?(:start_date) && project.start_date ? project.start_date.strftime("%b %d, %Y") : "N/A" %></td>
+            <td><%= project.respond_to?(:end_date) && project.end_date ? project.end_date.strftime("%b %d, %Y") : "N/A" %></td>
+            <td><%= project.respond_to?(:status) && project.status.present? ? project.status.capitalize : "N/A" %></td>
+            
+            <% if current_user.admin? %>
+              <td style="text-align:center;">
+                <div class="action-buttons">
+                  <%= link_to "Edit", edit_project_path(project), class: "btn-edit" %>
+                  <%= button_to "Delete", project_path(project), method: :delete, data: { confirm: "Are you sure?" }, class: "btn-delete" %>
+                </div>
+              </td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

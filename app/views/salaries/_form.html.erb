@@ -1,0 +1,18 @@
+<%= form_with(model: [@employee, @salary], local: true) do |f| %>
+  <div class="mb-3">
+    <%= f.label :amount, class: "form-label" %>
+    <%= f.number_field :amount, step: 0.01, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :effective_date, class: "form-label" %>
+    <%= f.date_field :effective_date, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :notes, class: "form-label" %>
+    <%= f.text_area :notes, rows: 3, class: "form-control" %>
+  </div>
+
+  <%= f.submit class: "btn btn-primary" %>
+<% end %>

@@ -1,0 +1,113 @@
+<style>
+  body {
+    background-color: #000 !important;
+  }
+
+  .form-container {
+    background-color: #000;
+    padding: 30px 40px;
+    border-radius: 12px;
+    max-width: 500px;
+    margin: 40px auto;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  .form-container h2 {
+    color: #ff2e6f; /* pink accent */
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .form-container label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #f2f2f2;
+    font-size: 14px;
+  }
+
+  .form-container input[type="text"],
+  .form-container select,
+  .form-container input[type="date"] {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #111;
+    border: 1px solid #ff2e6f;
+    border-radius: 6px;
+    color: white;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 20px;
+  }
+
+  .btn-success {
+    background-color: #ff2e6f;
+    border: none;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-success:hover {
+    background-color: #ff1e5a;
+  }
+
+  .btn-secondary {
+  display: inline-block;
+  padding: 12px 22px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 2px solid #ff2e6f;
+  color: #ff2e6f;
+  background-color: transparent;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  text-decoration: none;
+}
+  .btn-secondary:hover {
+  background-color: #ff2e6f;
+  color: #000000;
+}
+</style>
+
+
+<div class="form-container">
+  <h2><i class="bi bi-link-45deg me-2"></i>Assign Project to Employee</h2>
+
+  <%= form_with model: @assignment, local: true do |f| %>
+    <div>
+      <%= f.label :employee_id, "Select Employee" %>
+      <%= f.collection_select :employee_id, @employees, :id, :name, prompt: "Choose employee" %>
+    </div>
+
+ <%= f.label :project_id, "Select Project" %>
+<%= f.collection_select :project_id, @projects, :id, :name, prompt: "Choose project" %>
+
+
+    <div>
+      <%= f.label :role %>
+      <%= f.text_field :role, placeholder: "e.g. Developer, Manager" %>
+    </div>
+
+    <div>
+      <%= f.label :assigned_on %>
+      <%= f.date_field :assigned_on %>
+    </div>
+
+    <%= f.submit "Assign Project", class: "btn-success" %>
+    <%= link_to "Back", employees_path, class: "btn-secondary" %>
+  <% end %>
+</div>

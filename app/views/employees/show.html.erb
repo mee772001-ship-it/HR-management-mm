@@ -1,0 +1,323 @@
+<style>
+  body {
+    background-color: #000 !important;
+  }
+
+  .form-container {
+    background-color: #000;
+    padding: 30px 40px;
+    border-radius: 12px;
+    max-width: 900px;
+    margin: 40px auto;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  .form-container h2,
+  .form-container h3 {
+    color: #ff2e6f;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+
+  .form-container p {
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+
+  .form-container strong {
+    color: #ff2e6f;
+  }
+
+  .attachments-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .attachments-list li {
+    margin-bottom: 8px;
+  }
+
+  .attachments-list a {
+    color: #ff2e6f;
+    text-decoration: none;
+  }
+
+  .attachments-list a:hover {
+    text-decoration: underline;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  table th, table td {
+    padding: 10px 12px;
+    border: 1px solid #ff2e6f;
+    font-size: 14px;
+  }
+
+  table th {
+    background-color: #111;
+    color: #ff2e6f;
+    font-weight: 700;
+  }
+
+  table tbody tr:nth-child(even) {
+    background-color: #111;
+  }
+
+  table tbody tr:nth-child(odd) {
+    background-color: #1a1a1a;
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 8px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-warning {
+    background-color: #ff2e6f;
+    color: white;
+    border: none;
+  }
+
+  .btn-warning:hover {
+    background-color: #e82a64;
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: #ff2e6f;
+    border: 1px solid #ff2e6f;
+  }
+
+  .btn-secondary:hover {
+    background-color: #ff2e6f;
+    color: white;
+  }
+
+  .btn-danger {
+    background-color: #aa1e45;
+    color: #fff;
+    border: none;
+  }
+
+  .btn-danger:hover {
+    background-color: #911838;
+  }
+
+  .actions-cell a {
+    margin-right: 8px;
+  }
+
+  hr {
+    border-color: #ff2e6f;
+    margin: 30px 0;
+  }
+
+  .mt-4 {
+    margin-top: 1.5rem;
+  }
+
+  .mb-3 {
+    margin-bottom: 1rem;
+  }
+
+  .me-2 {
+    margin-right: 0.5rem;
+  }
+   .btn-secondary {
+  display: inline-block;
+  padding: 12px 22px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 2px solid #ff2e6f;
+  color: #ff2e6f;
+  background-color: transparent;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  background-color: #ff2e6f;
+  color: #000000;
+}
+</style>
+
+
+<div class="form-container">
+  <!-- Employee Basic Info -->
+  <h2><i class="bi bi-person-circle me-2"></i><%= @employee.name %></h2>
+
+  <p><strong>Email:</strong> <%= @employee.email %></p>
+  <p><strong>Primary Phone:</strong> <%= @employee.primary_phone %></p>
+  <p><strong>Secondary Phone:</strong> <%= @employee.secondary_phone.presence || '-' %></p>
+  <p><strong>Permanent Address:</strong> <%= @employee.permenant_address.presence || '-' %></p>
+  <p><strong>Current Address:</strong> <%= @employee.current_address.presence || '-' %></p>
+  <p><strong>Date of Birth:</strong> <%= @employee.date_of_birth&.strftime("%b %d, %Y") || '-' %></p>
+  <p><strong>NRC:</strong> <%= @employee.nrc.presence || '-' %></p>
+  <p><strong>Position:</strong> <%= @employee.position.presence || '-' %></p>
+  <p><strong>Department:</strong> <%= @employee.department.presence || '-' %></p>
+  <p><strong>Joined Date:</strong> <%= @employee.joined_date&.strftime("%b %d, %Y") || '-' %></p>
+  <p><strong>Status:</strong> <%= @employee.status&.titleize || '-' %></p>
+  <p><strong>Probation End Date:</strong> <%= @employee.probation_end_date&.strftime("%b %d, %Y") || '-' %></p>
+<p><strong>Left Date:</strong> <%= @employee.left_date&.strftime("%b %d, %Y") || '-' %></p>
+<p><strong>Probation Salary:</strong> <%= number_to_currency(@employee.probation_salary) || '-' %></p>
+<p><strong>Current Salary:</strong> <%= number_to_currency(@employee.current_salary) || '-' %></p>
+<p><strong>Notes:</strong> <%= simple_format(@employee.notes.presence || '-') %></p>
+<p><strong>Manager:</strong> <%= @employee.manager&.email || '-' %></p>
+
+  <!-- Attachments -->
+  <h3>Attachments</h3>
+  <% if @employee.documents.attached? %>
+    <ul class="attachments-list">
+      <% @employee.documents.each do |file| %>
+        <li>
+          <%= link_to file.filename.to_s, rails_blob_path(file, disposition: "attachment") %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No attachments uploaded.</p>
+  <% end %>
+<hr>
+  <!-- Assigned Projects -->
+  <%= link_to "Assign Project", new_assignment_path(@employee), class: "btn btn-warning mb-3" %>
+
+  <h2><i class="bi bi-kanban"></i> Assigned Projects</h2>
+
+  <% if @assigned_projects.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Project Name</th>
+          <th>Role</th>
+          <th>Assigned On</th>
+          <% if admin_or_manager? %><th>Actions</th><% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% @assigned_projects.each do |assignment| %>
+          <tr>
+            <td><%= assignment.project.name %></td>
+            <td><%= assignment.role %></td>
+            <td><%= assignment.assigned_on.strftime("%B %d, %Y") if assignment.assigned_on %></td>
+            <% if admin_or_manager? %>
+              <td>
+                <%= link_to "Edit", edit_assignment_path(assignment), class: "btn btn-sm btn-warning" %>
+                <%= link_to "Delete", assignment_path(assignment),
+                             data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                            class: "btn btn-sm btn-danger" %>
+              </td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>This employee has not been assigned to any projects yet.</p>
+  <% end %>
+
+  <hr>
+
+  <!-- Salary Reviews -->
+  <h3>Salary Reviews</h3>
+  <% if admin_or_manager? %>
+    <%= link_to "Add Salary Review", new_employee_salary_review_path(@employee), class: "btn btn-warning mb-3" %>
+  <% end %>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Reviewed Date</th>
+        <th>Previous Salary</th>
+        <th>New Salary</th>
+        <th>Increase</th>
+        <th>Next Review</th>
+        <% if admin_or_manager? %><th>Actions</th><% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% @employee.salary_reviews.order(reviewed_date: :desc).each do |review| %>
+        <tr>
+          <td><%= review.reviewed_date.strftime("%b %d, %Y") %></td>
+          <td><%= number_to_currency(review.previous_salary) %></td>
+          <td><%= number_to_currency(review.new_salary) %></td>
+          <td><%= number_to_currency(review.increase_amount) %></td>
+          <td><%= review.next_review_date&.strftime("%b %d, %Y") || "-" %></td>
+          <% if admin_or_manager? %>
+            <td class="actions-cell" style="white-space: nowrap;">
+              <%= link_to "Edit", edit_employee_salary_review_path(@employee, review), class: "btn btn-warning", style: "margin-right: 10px;" %>
+              <%= link_to "Delete", employee_salary_review_path(@employee, review),
+                          data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                          class: "btn btn-danger" %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <!-- Performance Reviews -->
+  <h3>Performance Reviews</h3>
+  <% if admin_or_manager? %>
+    <%= link_to "Add Review", new_employee_performance_review_path(@employee), class: "btn btn-warning mb-3" %>
+  <% end %>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Reviewer</th>
+        <th>Score</th>
+        <th>Comments</th>
+        <% if admin_or_manager? %><th>Actions</th><% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% @employee.performance_reviews.order(review_date: :desc).each do |review| %>
+        <tr>
+          <td><%= review.review_date.strftime("%b %d, %Y") %></td>
+          <td><%= review.category %></td>
+          <td><%= review.reviewer.email %></td>
+          <td><%= review.score || "N/A" %></td>
+          <td><%= truncate(review.comments, length: 100) %></td>
+          <% if admin_or_manager? %>
+            <td class="actions-cell">
+              <%= link_to "Edit", edit_employee_performance_review_path(@employee, review), class: "btn btn-warning" %>
+              <%= link_to "Delete", employee_performance_review_path(@employee, review),
+                          data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                          class: "btn btn-danger" %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <div class="mt-4">
+    <% if current_user == @employee.user || current_user.manager? %>
+      <%= link_to 'Edit', edit_employee_path(@employee), class: "btn btn-warning me-2" %>
+    <% end %>
+  </div>
+   <%= link_to "Back", employees_path, class: "btn-secondary" %>
+
+</div>

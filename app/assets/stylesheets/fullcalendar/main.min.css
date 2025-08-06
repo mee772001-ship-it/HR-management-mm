@@ -1,0 +1,107 @@
+/*!
+ * FullCalendar v6.1.8
+ * Docs & License: https://fullcalendar.io/
+ * (c) 2023 Adam Shaw
+ */
+
+.fc {
+  --fc-border-color: #ddd;
+  --fc-bg-event-opacity: 0.6;
+  --fc-event-text-color: #000;
+  --fc-event-bg-color: #3788d8;
+  --fc-event-border-color: #3788d8;
+  --fc-now-indicator-color: #dc3545;
+  --fc-today-bg-color: #eaf6ff;
+  --fc-neutral-bg-color: #f5f5f5;
+  --fc-page-bg-color: #fff;
+  font-family: Arial, Helvetica Neue, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #333;
+}
+
+.fc .fc-toolbar-title {
+  font-weight: 600;
+  font-size: 1.5em;
+}
+
+.fc .fc-button {
+  border: 1px solid var(--fc-border-color);
+  background-color: #fff;
+  color: #333;
+  padding: 0.3em 0.6em;
+  font-size: 1em;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.15s ease-in-out;
+}
+
+.fc .fc-button:hover,
+.fc .fc-button:focus {
+  background-color: var(--fc-neutral-bg-color);
+  outline: none;
+}
+
+.fc .fc-button-primary {
+  background-color: var(--fc-event-bg-color);
+  color: white;
+  border-color: var(--fc-event-bg-color);
+}
+
+.fc .fc-button-primary:hover,
+.fc .fc-button-primary:focus {
+  background-color: #2a6bb0;
+  border-color: #2a6bb0;
+}
+
+.fc .fc-daygrid-day {
+  border: 1px solid var(--fc-border-color);
+  min-height: 80px;
+  padding: 0.5em;
+  vertical-align: top;
+}
+
+.fc .fc-daygrid-event {
+  background-color: var(--fc-event-bg-color);
+  color: var(--fc-event-text-color);
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  margin-bottom: 0.15em;
+  cursor: pointer;
+  font-size: 0.85em;
+}
+
+.fc .fc-daygrid-event:hover {
+  background-color: #2a6bb0;
+}
+
+.fc .fc-today {
+  background-color: var(--fc-today-bg-color);
+  border: 2px solid var(--fc-event-bg-color);
+}
+
+.fc .fc-now-indicator {
+  position: absolute;
+  height: 2px;
+  background-color: var(--fc-now-indicator-color);
+  z-index: 10;
+}
+
+.fc .fc-list-day-cushion {
+  background-color: var(--fc-neutral-bg-color);
+  font-weight: bold;
+  padding: 0.2em 0.5em;
+  border-bottom: 1px solid var(--fc-border-color);
+}
+
+.fc .fc-list-event {
+  padding: 0.3em 0.5em;
+  border-bottom: 1px solid var(--fc-border-color);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+
+.fc .fc-list-event:hover {
+  background-color: var(--fc-neutral-bg-color);
+}

@@ -1,0 +1,157 @@
+<style>
+  body {
+    background-color: #000 !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  form {
+    max-width: 500px;
+    margin: 40px auto;
+    background-color: #000; /* all black */
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  h2 {
+    color: #ff2e6f;
+    font-weight: 700;
+    margin-bottom: 24px;
+    font-family: 'Courier New', monospace;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #d6d6d6;
+    font-size: 14px;
+  }
+
+  input[type="date"],
+  select,
+  textarea,
+  input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #0a0a0a; /* darker black */
+    border: 1.5px solid #ff2e6f;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+  }
+
+  input[type="date"]:focus,
+  select:focus,
+  textarea:focus,
+  input[type="file"]:focus {
+    border-color: #e82a64;
+    outline: none;
+  }
+
+  textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  .btn-primary {
+    background-color: #ff2e6f;
+    border: none;
+    color: #fff;
+    padding: 12px 22px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: #e82a64;
+  }
+
+  .alert-danger {
+    background-color: #cc224e;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+  }
+
+  .alert-danger ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .btn-secondary {
+  display: inline-block;
+  padding: 12px 22px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 2px solid #ff2e6f;
+  color: #ff2e6f;
+  background-color: transparent;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  text-decoration: none;
+}
+  .btn-secondary:hover {
+  background-color: #ff2e6f;
+  color: #000000;
+}
+</style>
+
+<% if @leave_request.errors.any? %>
+  <div class="alert-danger">
+    <h4><%= pluralize(@leave_request.errors.count, "error") %> prohibited this leave request from being saved:</h4>
+    <ul>
+      <% @leave_request.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<h2>New Leave Request for <%= current_user.email %></h2>
+
+<%= form_with model: @leave_request, local: true, html: { multipart: true } do |f| %>
+  <div>
+    <%= f.label :start_date %>
+    <%= f.date_field :start_date %>
+  </div>
+
+  <div>
+    <%= f.label :end_date %>
+    <%= f.date_field :end_date %>
+  </div>
+
+ <div class="form-group">
+  <%= f.label :leave_type_id, "Leave Type" %>
+  <%= f.collection_select :leave_type_id, LeaveType.all, :id, :name, prompt: "Select Leave Type" %>
+</div>
+
+
+  <div>
+    <%= f.label :reason %>
+    <%= f.text_area :reason %>
+  </div>
+
+  <div>
+    <%= f.label :documents, "Attach Supporting Files" %>
+    <%= f.file_field :documents, multiple: true, direct_upload: true %>
+  </div>
+
+  <%= f.submit "Submit Leave Request", class: "btn-primary" %>
+   <%= link_to "Back", leave_requests_path, class: "btn-secondary" %>
+<% end %>

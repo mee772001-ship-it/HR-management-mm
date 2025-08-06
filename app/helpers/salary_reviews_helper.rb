@@ -1,0 +1,2 @@
+module SalaryReviewsHelper
+end

@@ -1,0 +1,146 @@
+<style>
+  /* Whole page background */
+  body {
+    background-color: #000000;
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace;
+    color: #fff;
+  }
+
+  /* Center the form on page */
+  form {
+    max-width: 500px;
+    margin: 40px auto;
+    background-color: #000000; /* full black */
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+  }
+
+  h2 {
+    color: #ff2e6f;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #d6d6d6;
+    font-size: 14px;
+  }
+
+  select, input[type="date"], input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #000000; /* pure black inputs */
+    border: 1.5px solid #ff2e6f;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+  }
+  select:focus, input[type="date"]:focus, input[type="number"]:focus {
+    border-color: #e82a64;
+    outline: none;
+    background-color: #000000;
+  }
+
+  .btn-primary {
+    background-color: #ff2e6f;
+    border: none;
+    color: #fff;
+    padding: 12px 22px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+  }
+  .btn-primary:hover {
+    background-color: #e82a64;
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    border: 2px solid #ccc;
+    color: #ccc;
+    padding: 12px 22px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 12px;
+    transition: all 0.3s ease;
+  }
+  .btn-secondary:hover {
+    background-color: #ff2e6f;
+    color: #fff;
+    border-color: #ff2e6f;
+  }
+
+  button.btn-outline-secondary {
+    margin-top: 24px;
+    background-color: transparent;
+    border: 2px solid #ccc;
+    color: #ccc;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+  }
+  button.btn-outline-secondary:hover {
+    background-color: #ff2e6f;
+    color: #fff;
+    border-color: #ff2e6f;
+  }
+  button.btn-outline-secondary i {
+    font-size: 18px;
+  }
+</style>
+
+<h2>Edit Salary Review</h2>
+
+<%= form_with model: [@salary_review.employee, @salary_review], local: true do |f| %>
+  <div>
+    <%= f.label :employee_id, "Employee" %>
+    <%= f.collection_select :employee_id, Employee.all, :id, :email, prompt: "Select Employee" %>
+  </div>
+
+  <div>
+    <%= f.label :reviewed_date %>
+    <%= f.date_field :reviewed_date %>
+  </div>
+
+  <div>
+    <%= f.label :previous_salary %>
+    <%= f.number_field :previous_salary, step: 0.01 %>
+  </div>
+
+  <div>
+    <%= f.label :new_salary %>
+    <%= f.number_field :new_salary, step: 0.01 %>
+  </div>
+
+  <div>
+    <%= f.label :increase_amount %>
+    <%= f.number_field :increase_amount, step: 0.01 %>
+  </div>
+
+  <div>
+    <%= f.label :next_review_date %>
+    <%= f.date_field :next_review_date %>
+  </div>
+
+  <%= f.submit "Update Review", class: "btn-primary" %>
+  <%= link_to "Back", employee_salary_reviews_path(@salary_review.employee), class: "btn-secondary" %>
+<% end %>
+

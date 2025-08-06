@@ -1,0 +1,5 @@
+<h2 class="text-info fw-bold"><%= @announcement.title %></h2>
+<p><%= @announcement.content %></p>
+<p class="text-muted">Posted by <%= @announcement.creator.email %> on <%= @announcement.created_at.strftime("%b %d, %Y") %></p>
+
+<%= link_to "Back", announcements_path, class: "btn btn-secondary mt-3" %>

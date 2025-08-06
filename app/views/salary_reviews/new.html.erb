@@ -1,0 +1,136 @@
+<style>
+  /* Make the entire form container background black */
+  form {
+    max-width: 500px;
+    margin: 40px auto;
+    background-color: #000000;  /* black */
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  /* Heading color remains pink */
+  h2 {
+    color: #ff2e6f;
+    font-weight: 700;
+    margin-bottom: 24px;
+    font-family: 'Courier New', monospace;
+  }
+
+  /* Labels text color */
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #d6d6d6;
+    font-size: 14px;
+  }
+
+  /* Inputs with black background */
+  input[type="date"], input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #000000; /* black */
+    border: 1.5px solid #ff2e6f;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+  }
+  input[type="date"]:focus, input[type="number"]:focus {
+    border-color: #e82a64;
+    outline: none;
+    background-color: #000000; /* keep black on focus */
+  }
+
+  /* Green success button with black background */
+  .btn-success {
+    background-color: #ff2e6f;
+    border: none;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-success:hover {
+    background-color: #ff1e5a;
+  }
+
+  /* Secondary button transparent background, no changes */
+   .btn-secondary {
+  display: inline-block;
+  padding: 12px 22px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 2px solid #ff2e6f;
+  color: #ff2e6f;
+  background-color: transparent;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  text-decoration: none;
+}
+  .btn-secondary:hover {
+  background-color: #ff2e6f;
+  color: #000000;
+}
+
+  /* Optional: if you want the whole page background black */
+  body {
+    background-color: #000000;
+  }
+
+</style>
+
+
+
+<h2 class="text-primary fw-bold mb-4">
+  New Salary Review
+  <% if @employee.present? %>
+    for <%= @employee.name || @employee.user&.email || "Unknown Employee" %>
+  <% end %>
+</h2>
+
+<%= form_with model: [@employee, @salary_review], local: true do |f| %>
+  <div>
+    <%= f.label :reviewed_date %>
+    <%= f.date_field :reviewed_date %>
+  </div>
+
+  <div>
+    <%= f.label :previous_salary %>
+    <%= f.number_field :previous_salary, step: 0.01 %>
+  </div>
+
+  <div>
+    <%= f.label :new_salary %>
+    <%= f.number_field :new_salary, step: 0.01 %>
+  </div>
+
+  <div>
+    <%= f.label :increase_amount %>
+    <%= f.number_field :increase_amount, step: 0.01 %>
+  </div>
+
+  <div>
+    <%= f.label :next_review_date %>
+    <%= f.date_field :next_review_date %>
+  </div>
+
+  <%= f.submit "Save Review", class: "btn-success" %>
+  <%= link_to "Back", employees_path, class: "btn-secondary" %>
+<% end %>
+
+

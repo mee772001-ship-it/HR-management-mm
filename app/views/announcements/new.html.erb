@@ -1,0 +1,136 @@
+<style>
+  body {
+    background-color: #000 !important;
+  }
+
+  .announcement-form-container {
+    max-width: 500px;
+    margin: 40px auto;
+    background-color: #000;
+    padding: 30px 35px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  h3 {
+    color: #ff2e6f;
+    font-weight: 700;
+    margin-bottom: 24px;
+    font-family: 'Courier New', monospace;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #d6d6d6;
+    font-size: 14px;
+  }
+
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 10px 14px;
+    background-color: #131b36;
+    border: 1.5px solid #ff2e6f;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+  }
+
+  input[type="text"]:focus, textarea:focus {
+    border-color: #e82a64;
+    outline: none;
+  }
+
+  .btn-success {
+    background-color: #ff2e6f;
+    border: none;
+    color: #fff;
+    padding: 12px 22px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-success:hover {
+    background-color: #e82a64;
+  }
+
+  
+
+   .btn-secondary {
+  display: inline-block;
+  padding: 12px 22px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 2px solid #ff2e6f;
+  color: #ff2e6f;
+  background-color: transparent;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  text-decoration: none;
+}
+  .btn-secondary:hover {
+  background-color: #ff2e6f;
+  color: #000000;
+}
+
+  .alert-danger {
+    background-color: #a31a3e;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 25px;
+  }
+
+  .alert-danger h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+</style>
+
+
+<div class="announcement-form-container">
+  <% if @announcement.errors.any? %>
+    <div class="alert-danger">
+      <h4><%= pluralize(@announcement.errors.count, "error") %> prevented this announcement from being saved:</h4>
+      <ul>
+        <% @announcement.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <h3>Create New Announcement</h3>
+
+  <%= form_with model: @announcement, local: true do |f| %>
+    <div>
+      <%= f.label :title %>
+      <%= f.text_field :title, required: true %>
+    </div>
+
+    <div>
+      <%= f.label :content %>
+      <%= f.text_area :content, rows: 5, required: true %>
+    </div>
+
+    <%= f.submit "Post Announcement", class: "btn-success" %>
+      <%= link_to "Back", announcements_path, class: "btn-secondary" %>
+  <% end %>
+
+
+</div>

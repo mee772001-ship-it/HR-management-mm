@@ -1,0 +1,28 @@
+<h1>Your Profile</h1>
+
+<p><strong>Name:</strong> <%= @employee.name %></p>
+<p><strong>Email:</strong> <%= @employee.email %></p>
+<p><strong>Position:</strong> <%= @employee.position %></p>
+<p><strong>Department:</strong> <%= @employee.department %></p>
+
+<h2>Performance Reviews</h2>
+<% if @performance_reviews.any? %>
+  <ul>
+    <% @performance_reviews.each do |review| %>
+      <li><strong><%= review.review_date.strftime('%b %d, %Y') %></strong>: <%= review.summary %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No performance reviews yet.</p>
+<% end %>
+
+<h2>Salary Reviews</h2>
+<% if @salary_reviews.any? %>
+  <ul>
+    <% @salary_reviews.each do |review| %>
+      <li><strong><%= review.review_date.strftime('%b %d, %Y') %></strong>: Salary changed to <%= number_to_currency(review.new_salary) %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No salary reviews yet.</p>
+<% end %>

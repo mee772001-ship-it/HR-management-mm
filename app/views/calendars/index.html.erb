@@ -1,0 +1,27 @@
+<h2 class="text-primary fw-bold mb-4 text-center">Company Leave Calendar</h2>
+
+<div id="calendar" style="max-width: 900px; margin: 0 auto; height: 600px; border: 1px solid #ccc;"></div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (typeof FullCalendar === 'undefined') {
+      alert("❌ FullCalendar is not loaded!");
+      return;
+    }
+
+    const calendarEl = document.getElementById('calendar');
+
+    const calendar = new FullCalendar.Calendar(calendarEl, {
+      initialView: 'dayGridMonth',
+      height: 600,
+      events: '/calendars.json',
+      headerToolbar: {
+        left: 'prev,next today',
+        center: 'title',
+        right: 'dayGridMonth,listWeek'
+      }
+    });
+
+    calendar.render();
+  });
+</script>

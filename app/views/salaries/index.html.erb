@@ -1,0 +1,35 @@
+<% content_for :title, "Salaries" %>
+<h2 class="mb-3 text-primary fw-bold"><i class="bi bi-cash-coin me-2"></i> Salary History</h2>
+
+<% if current_user.admin? || current_user.manager? %>
+  <%= link_to "Add Salary", new_employee_salary_path(@employee), class: "btn btn-success mb-3" %>
+<% end %>
+
+<table class="table table-dark table-hover">
+  <thead class="table-primary">
+    <tr>
+      <th>Amount</th>
+      <th>Effective Date</th>
+      <th>Notes</th>
+      <% if current_user.admin? || current_user.manager? %>
+        <th>Actions</th>
+      <% end %>
+    </tr>
+  </thead>
+  <tbody>
+    <% @salaries.each do |salary| %>
+      <tr>
+        <td>$<%= number_with_precision(salary.amount, precision: 2) %></td>
+        <td><%= salary.effective_date.strftime("%b %d, %Y") %></td>
+        <td><%= salary.notes.presence || "-" %></td>
+        <% if current_user.admin? || current_user.manager? %>
+          <td>
+            <%= link_to "Edit", edit_employee_salary_path(@employee, salary), class: "btn btn-sm btn-primary" %>
+           <%= link_to "Delete", employee_salary_path(@employee, salary), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn-delete" %>
+
+          </td>
+        <% end %>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,296 @@
+<% content_for :title, "Users" %>
+
+<style>
+  body {
+    background-color: #000 !important;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  main.page-content {
+    min-height: 100vh;
+    background-color: #000 !important;
+    padding: 40px 20px;
+  }
+
+  .users-container {
+    background-color: #000 !important;
+    padding: 30px 40px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+  }
+
+  .users-container h2 {
+    color: #ff2e6f;
+    font-size: 32px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .users-container h2 i {
+    font-size: 36px;
+    color: #ff2e6f;
+  }
+
+  .new-user-container {
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .btn-new-user {
+    background-color: #22d319cc;
+    color: #fff;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    padding: 10px 22px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    box-shadow: 0 0 10px #ff2e6faa;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .btn-new-user:hover {
+    background-color: #e82a64;
+    box-shadow: 0 0 18px 4px #ff2e6fcc;
+    transform: scale(1.08);
+  }
+
+  .btn-new-user i {
+    font-size: 20px;
+    color: #fff;
+    transition: transform 0.3s ease;
+  }
+
+  .btn-new-user:hover i {
+    transform: rotate(20deg) scale(1.2);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    background-color: #111 !important; /* dark but distinct from container */
+  }
+
+  thead tr {
+    background-color: #ff2e6f;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+
+  thead th {
+    padding: 12px 15px;
+    text-align: left;
+    border: none;
+  }
+
+  tbody tr {
+    background-color: #222 !important;
+    color: #fff;
+    transition: background-color 0.3s ease;
+    border-radius: 8px;
+  }
+
+  tbody tr:hover {
+    background-color: #ff2e6f22;
+  }
+
+  tbody td {
+    padding: 14px 15px;
+    vertical-align: middle;
+    border: none;
+  }
+
+  .role-badge {
+    background-color: #ff2e6f;
+    color: #fff;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 15px;
+    display: inline-block;
+    min-width: 80px;
+    text-align: center;
+  }
+
+  .action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .btn-edit, .btn-delete {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-edit {
+    background-color: #ff2e6f;
+  }
+
+  .btn-edit:hover {
+    background-color: #e82a64;
+  }
+
+  .btn-delete {
+    background-color: #cc224e;
+  }
+
+  .btn-delete:hover {
+    background-color: #a31a3e;
+  }
+
+  .btn-back {
+    background-color: transparent;
+    color: #ccc;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    margin-top: 24px;
+  }
+
+  .btn-back:hover {
+    background-color: #ff2e6f;
+    color: #fff;
+    border-color: #ff2e6f;
+  }
+
+  .btn-back i {
+    font-size: 18px;
+  }
+
+  @media (max-width: 768px) {
+    .users-container {
+      padding: 20px;
+    }
+    .users-container h2 {
+      font-size: 26px;
+    }
+    .btn-new-user {
+      font-size: 14px;
+      padding: 8px 16px;
+    }
+    table thead {
+      display: none;
+    }
+    table, tbody, tr, td {
+      display: block;
+      width: 100%;
+    }
+    tbody tr {
+      margin-bottom: 15px;
+      background-color: #222 !important;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    tbody td {
+      text-align: right;
+      position: relative;
+      padding-left: 50%;
+    }
+    tbody td::before {
+      content: attr(data-label);
+      position: absolute;
+      left: 15px;
+      font-weight: bold;
+      color: #ff8caa;
+    }
+  }
+</style>
+
+<main class="page-content">
+  <div class="users-container">
+    <h2>
+      <i class="bi bi-people-fill"></i>
+      Users
+    </h2>
+
+    <% if current_user.admin? %>
+      <div class="new-user-container">
+        <%= link_to new_user_path, class: "btn-new-user" do %>
+          <i class="bi bi-plus-circle-fill"></i> New User
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Joined Date</th>
+            <% if current_user.admin? %>
+              <th style="text-align:center;">Actions</th>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody>
+          <% @users.each do |user| %>
+            <tr>
+              <td data-label="Email"><%= user.email %></td>
+              <td data-label="Role">
+                <span class="role-badge"><%= user.role.upcase %></span>
+              </td>
+              <td data-label="Joined"><%= user.created_at.strftime("%b %d, %Y") %></td>
+              <% if current_user.admin? %>
+                <td data-label="Actions" style="text-align:center;">
+                  <div class="action-buttons">
+                    <%= link_to edit_user_path(user), class: "btn-edit", title: "Edit User" do %>
+                      <i class="bi bi-pencil-fill"></i> Edit
+                    <% end %>
+                  <%= button_to user_path(user), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "btn-delete", form: { class: "d-inline" } do %>
+  <i class="bi bi-trash-fill"></i> Delete
+  <input type="submit" style="display:none" />
+<% end %>
+
+
+
+                  </div>
+                </td>
+              <% end %>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <button type="button" class="btn-back" onclick="history.back();">
+      <i class="bi bi-arrow-left-circle"></i> Back
+    </button>
+  </div>
+</main>

@@ -1,0 +1,18 @@
+<h2>Leave Request Details</h2>
+
+<p><strong>User:</strong> <%= @leave_request.employee.user.email %></p>
+<p><strong>Leave Type:</strong> <%= @leave_request.leave_type&.name || "N/A" %></p>
+<p><strong>Start Date:</strong> <%= @leave_request.start_date %></p>
+<p><strong>End Date:</strong> <%= @leave_request.end_date %></p>
+<p><strong>Reason:</strong> <%= @leave_request.reason %></p>
+<p><strong>Status:</strong> <%= @leave_request.status.capitalize %></p>
+<p><strong>Submitted At:</strong> <%= @leave_request.created_at.strftime("%b %d, %Y") %></p>
+
+<% if @leave_request.status == 'pending' %>
+  <div class="mb-3">
+    <%= button_to "Approve", leave_request_path(@leave_request, approve: true), method: :patch, class: "btn btn-success me-2" %>
+    <%= button_to "Reject", leave_request_path(@leave_request, reject: true), method: :patch, class: "btn btn-danger" %>
+  </div>
+<% end %>
+
+<%= link_to "Back to Leave Requests", leave_requests_path, class: "btn btn-link" %>

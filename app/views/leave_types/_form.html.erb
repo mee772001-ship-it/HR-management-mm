@@ -1,0 +1,11 @@
+<%= form_with(model: leave_type, local: true) do |form| %>
+  <div class="form-group">
+    <%= form.label :name, "Leave Type Name" %>
+    <%= form.text_field :name, required: true %>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit class: "btn-submit" %>
+    <%= link_to "Cancel", leave_types_path, class: "btn-secondary", style: "margin-left: 10px;" %>
+  </div>
+<% end %>

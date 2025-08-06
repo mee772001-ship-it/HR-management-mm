@@ -1,0 +1,12 @@
+<h2>Hi <%= @employee.name %>,</h2>
+
+<p>You’ve received a new performance review.</p>
+
+<p><strong>Reviewer:</strong> <%= @review.reviewer.email %></p>
+<p><strong>Date:</strong> <%= @review.review_date.strftime("%B %d, %Y") %></p>
+<p><strong>Category:</strong> <%= @review.category %></p>
+<p><strong>Score:</strong> <%= @review.score || "N/A" %></p>
+<p><strong>Comments:</strong></p>
+<p><%= simple_format(@review.comments) %></p>
+
+<p>Regards,<br>HR Team</p>

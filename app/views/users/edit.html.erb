@@ -1,0 +1,191 @@
+<style>
+  body {
+    background-color: #000 !important;
+  }
+
+  /* Container */
+  .edit-user-container {
+    background-color: #000;
+    padding: 40px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 40px auto;
+  }
+
+  /* Heading */
+  .edit-user-container h2 {
+    color: #ff2e6f;
+    font-size: 28px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  /* Error box */
+  .alert-danger {
+    background-color: #ff2e6f22;
+    border: 1px solid #ff2e6f;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    color: #ff2e6f;
+  }
+  .alert-danger h4 {
+    margin-top: 0;
+  }
+  .alert-danger ul {
+    margin: 8px 0 0 20px;
+  }
+  .alert-danger li {
+    margin-bottom: 4px;
+  }
+
+  /* Labels */
+  label.form-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #f0f0f0;
+  }
+
+  /* Inputs and select */
+  input.form-control,
+  select.form-select {
+    width: 100%;
+    padding: 10px;
+    background-color: #111;
+    border: 1px solid #ff2e6f;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  /* Small muted text */
+  small.form-text {
+    color: #bbb;
+    font-size: 12px;
+    margin-top: -12px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  /* Buttons */
+  input[type="submit"].btn-primary,
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff2e6f;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+  }
+  input[type="submit"].btn-primary:hover,
+  .btn-primary:hover {
+    background-color: #e82a64;
+  }
+
+  /* Back link */
+  .btn-link {
+    display: inline-block;
+    color: #ff2e6f;
+    text-decoration: underline;
+    margin-top: 20px;
+    cursor: pointer;
+  }
+  .btn-link:hover {
+    color: #fff;
+  }
+  .btn-secondary {
+    background-color: transparent;
+    border: 2px solid #ccc;
+    color: #ccc;
+    padding: 12px 22px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 12px;
+    transition: all 0.3s ease;
+  }
+  .btn-secondary:hover {
+    background-color: #ff2e6f;
+    color: #fff;
+    border-color: #ff2e6f;
+  }
+
+  button.btn-outline-secondary {
+    margin-top: 24px;
+    background-color: transparent;
+    border: 2px solid #ccc;
+    color: #ccc;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+  }
+  button.btn-outline-secondary:hover {
+    background-color: #ff2e6f;
+    color: #fff;
+    border-color: #ff2e6f;
+  }
+  button.btn-outline-secondary i {
+    font-size: 18px;
+  }
+</style>
+
+<div class="edit-user-container">
+  <h2>Edit User</h2>
+
+  <%= form_with(model: @user, local: true) do |f| %>
+    <% if @user.errors.any? %>
+      <div class="alert alert-danger">
+        <h4>There were errors:</h4>
+        <ul>
+          <% @user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= f.label :email, class: "form-label" %>
+      <%= f.email_field :email, class: "form-control", required: true %>
+    </div>
+
+    <div>
+      <%= f.label :password, class: "form-label" %>
+      <%= f.password_field :password, class: "form-control", autocomplete: "new-password" %>
+      <small class="form-text">Leave blank to keep current password</small>
+    </div>
+
+    <div>
+      <%= f.label :password_confirmation, class: "form-label" %>
+      <%= f.password_field :password_confirmation, class: "form-control" %>
+    </div>
+
+    <div>
+      <%= f.label :role, class: "form-label" %>
+      <%= f.select :role, User.roles.keys.map { |r| [r.humanize, r] }, {}, class: "form-select", required: true %>
+    </div>
+
+   <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px;">
+  <%= f.submit "Update User", class: "btn btn-primary", style: "flex: 1;" %>
+  <%= link_to "Back", users_path, class: "btn-secondary", style: "flex: 1; text-align: center;" %>
+</div>
+
+  <% end %>
+
+  
+</div>

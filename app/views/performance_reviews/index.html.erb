@@ -1,0 +1,253 @@
+<% content_for :title, "Performance Reviews" %>
+<style>
+  body {
+    background-color: #000 !important;
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  /* Container */
+  .users-container {
+    background-color: #000 !important;
+    padding: 30px 40px;
+    border-radius: 12px;
+    max-width: 1200px;
+    margin: 40px auto;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  /* Heading */
+  .users-container h2 {
+    color: #ff2e6f;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  .users-container h3 {
+    color: #ccc;
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+  }
+
+  /* Buttons */
+  .btn-warning {
+    background-color: #ff8caa;
+    border: none;
+    color: #131b36;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+  .btn-warning:hover {
+    background-color: #e06a8f;
+    color: #fff;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    background-color: #000 !important;
+  }
+
+  thead tr {
+    background-color: #ff2e6f;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+  thead th {
+    padding: 12px 15px;
+    text-align: left;
+    border: none;
+  }
+
+  tbody tr {
+    background-color: #111 !important;
+    color: #fff;
+    transition: background-color 0.3s ease;
+    border-radius: 8px;
+  }
+  tbody tr:hover {
+    background-color: rgba(255, 46, 111, 0.2) !important;
+  }
+  tbody td {
+    padding: 14px 15px;
+    vertical-align: middle;
+    border: none;
+  }
+
+  /* Action buttons container */
+  .action-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .btn-edit, .btn-delete {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.3s ease;
+    font-family: 'Courier New', monospace;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn-edit {
+    background-color: #ff2e6f;
+  }
+  .btn-edit:hover {
+    background-color: #e82a64;
+  }
+
+  .btn-delete {
+    background-color: #cc224e;
+  }
+  .btn-delete:hover {
+    background-color: #a31a3e;
+  }
+
+  /* Back button */
+  .btn-back {
+    background-color: transparent;
+    color: #ccc;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    font-family: 'Courier New', monospace;
+    margin-top: 24px;
+  }
+  .btn-back:hover {
+    background-color: #ff2e6f;
+    color: #fff;
+    border-color: #ff2e6f;
+  }
+  .btn-back i {
+    font-size: 18px;
+  }
+
+  /* Dropdown styling */
+  select#employee_selector {
+    background-color: #111;
+    color: #fff;
+    border: 1px solid #ff2e6f;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+  }
+
+  label[for="employee_selector"] {
+    color: #ff8caa;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+  }
+</style>
+
+<div class="users-container">
+  <h2>Performance Reviews</h2>
+
+  <% if current_user.admin? || current_user.manager? %>
+    <div style="margin-bottom: 20px;">
+      <label for="employee_selector">➕ Add performance Review for:</label>
+      <select id="employee_selector" class="form-control" style="max-width: 300px; display: inline-block; margin-left: 10px;">
+        <option value="">-- Select Employee --</option>
+        <% employees = current_user.admin? ? Employee.all : Employee.where(manager_id: current_user.id) %>
+        <% employees.each do |emp| %>
+          <option value="<%= emp.id %>"><%= emp.full_name %></option>
+        <% end %>
+      </select>
+    </div>
+
+    <script>
+      document.getElementById("employee_selector").addEventListener("change", function () {
+        const employeeId = this.value;
+        if (employeeId) {
+          window.location.href = `/employees/${employeeId}/performance_reviews/new`;
+        }
+      });
+    </script>
+  <% end %>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <% if @employee.nil? %>
+            <th>Employee</th>
+          <% end %>
+          <th>Date</th>
+          <th>Category</th>
+          <th>Reviewer</th>
+          <th>Score</th>
+          <th>Comments</th>
+          <% if current_user.admin?  %>
+            <th style="text-align:center;">Actions</th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% @performance_reviews.each do |review| %>
+          <tr>
+            <% if @employee.nil? %>
+              <td><%= review.employee.user.email %></td>
+            <% end %>
+            <td><%= review.review_date.strftime("%b %d, %Y") %></td>
+            <td><%= review.category %></td>
+            <td><%= review.reviewer.email %></td>
+            <td><%= review.score || "N/A" %></td>
+            <td><%= truncate(review.comments, length: 100) %></td>
+            <% if current_user.admin? %>
+              <td style="text-align:center;">
+                <div class="action-buttons">
+                  <%= link_to "Edit", edit_employee_performance_review_path(review.employee, review), class: "btn-edit" %>
+               <%= button_to "Delete", employee_performance_review_path(review.employee, review),
+            method: :delete,
+            data: { confirm: "Are you sure?" },
+            class: "btn-delete" %>
+
+                </div>
+              </td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+<%= link_to performance_reviews_path, class: "btn-secondary btn-back" do %>
+  <i class="bi bi-arrow-left-circle"></i> Back
+<% end %>
+
+
+  </button>
+</div>

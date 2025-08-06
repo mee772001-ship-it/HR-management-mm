@@ -1,0 +1,106 @@
+<style>
+  /* HR Dark & Pink Theme */
+  .form-container {
+    background-color: #131b36;
+    padding: 30px 40px;
+    border-radius: 12px;
+    max-width: 500px;
+    margin: 40px auto;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  .form-container h2 {
+    color: #ff2e6f;
+    margin-bottom: 25px;
+    font-weight: 700;
+  }
+
+  label {
+    color: #ff2e6f;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+
+  input[type="text"],
+  select,
+  input[type="date"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ff2e6f;
+    border-radius: 8px;
+    background-color: #1f294a;
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  input[type="text"]::placeholder {
+    color: #ccc;
+  }
+
+  .btn-warning {
+    background-color: #ff2e6f;
+    color: white;
+    border: none;
+    font-weight: 700;
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-family: 'Courier New', monospace;
+  }
+
+  .btn-warning:hover {
+    background-color: #e82a64;
+  }
+
+  .btn-secondary {
+    background-color: #1f294a;
+    color: #ff2e6f;
+    border: 1px solid #ff2e6f;
+    font-weight: 700;
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+  }
+
+  .btn-secondary:hover {
+    background-color: #ff2e6f;
+    color: white;
+  }
+</style>
+
+<div class="form-container">
+  <h2><i class="bi bi-pencil-square me-2"></i>Edit Assignment</h2>
+
+  <%= form_with model: @assignment, local: true do |f| %>
+    <div>
+      <%= f.label :employee_id, "Employee" %>
+      <%= f.collection_select :employee_id, Employee.all, :id, :name %>
+    </div>
+
+    <div>
+      <%= f.label :project_id, "Project" %>
+      <%= f.collection_select :project_id, Project.all, :id, :project_name %>
+    </div>
+
+    <div>
+      <%= f.label :role %>
+      <%= f.text_field :role, placeholder: "Role or Position" %>
+    </div>
+
+    <div>
+      <%= f.label :assigned_on %>
+      <%= f.date_field :assigned_on %>
+    </div>
+
+    <%= f.submit "Update Assignment", class: "btn-warning" %>
+    <%= link_to "Cancel", employee_path(@assignment.employee), class: "btn-secondary ms-3" %>
+  <% end %>
+</div>

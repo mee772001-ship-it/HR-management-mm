@@ -1,0 +1,29 @@
+<h2 class="text-info mb-4 fw-bold">📋 My Reviews</h2>
+
+<h3 class="text-primary">Performance Reviews</h3>
+<% if @performance_reviews.any? %>
+  <ul class="list-group mb-4">
+    <% @performance_reviews.each do |review| %>
+      <li class="list-group-item">
+        <strong><%= review.review_date.strftime('%b %d, %Y') %>:</strong>
+        <%= review.summary %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="text-muted">No performance reviews available.</p>
+<% end %>
+
+<h3 class="text-primary">Salary Reviews</h3>
+<% if @salary_reviews.any? %>
+  <ul class="list-group">
+    <% @salary_reviews.each do |review| %>
+      <li class="list-group-item">
+        <strong><%= review.review_date.strftime('%b %d, %Y') %></strong>:
+        Salary updated to <%= number_to_currency(review.new_salary) %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="text-muted">No salary reviews available.</p>
+<% end %>

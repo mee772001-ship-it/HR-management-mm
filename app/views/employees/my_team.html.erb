@@ -1,0 +1,131 @@
+<style>
+  body {
+    background-color: #000000; /* full black background */
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace;
+    color: #fff;
+  }
+
+  .team-container {
+    background-color: #000000; /* container background black */
+    padding: 25px 30px;
+    border-radius: 12px;
+    max-width: 900px;
+    margin: 30px auto;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+  }
+
+  h1.team-title {
+    color: #ff2e6f;
+    font-weight: 700;
+    margin-bottom: 25px;
+  }
+
+  table.team-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    font-size: 14px;
+  }
+
+  table.team-table thead th {
+    background-color: #000000;
+    color: #ff2e6f;
+    padding: 10px 15px;
+    text-align: left;
+    font-weight: 700;
+    border-radius: 8px 8px 0 0;
+  }
+
+  table.team-table tbody tr {
+    background-color: #000000;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+  }
+
+  table.team-table tbody tr:hover {
+    background-color: #ff2e6f22;
+  }
+
+  table.team-table tbody td {
+    padding: 12px 15px;
+    color: #d6d6d6;
+  }
+
+  table.team-table tbody td a {
+    color: #ff2e6f;
+    text-decoration: none;
+  }
+
+  table.team-table tbody td a:hover {
+    text-decoration: underline;
+  }
+
+  .alert-info {
+    background-color: #000000;
+    color: #ff2e6f;
+    border: 1px solid #ff2e6f;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+    max-width: 600px;
+    margin: 40px auto;
+    text-align: center;
+  }
+
+  .btn-secondary {
+    background-color: #000000;
+    border: 1px solid #ff2e6f;
+    color: #ff2e6f;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: 'Courier New', monospace;
+    display: inline-block;
+    margin-top: 30px;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: #ff2e6f;
+    color: #fff;
+    border-color: #ff2e6f;
+  }
+</style>
+
+<div class="team-container">
+  <h1 class="team-title">👥 My Team</h1>
+
+  <% if @employees.present? && @employees.any? %>
+    <table class="team-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Position</th>
+          <th>Department</th>
+          <th>Joined Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @employees.each do |emp| %>
+          <tr>
+            <td><%= link_to emp.name, employee_path(emp) %></td>
+            <td><%= emp.email.presence || emp.user&.email %></td>
+            <td><%= emp.position %></td>
+            <td><%= emp.department %></td>
+            <td><%= emp.joined_date&.strftime('%b %d, %Y') %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <div class="alert alert-info">
+      <i class="bi bi-people"></i> You don’t have any team members yet.
+    </div>
+  <% end %>
+
+  <%= link_to "Back", "javascript:history.back()", class: "btn btn-secondary" %>
+</div>

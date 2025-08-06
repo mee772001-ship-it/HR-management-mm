@@ -1,0 +1,87 @@
+<div class="container-fluid py-4 px-3 px-md-5 bg-dark min-vh-100 text-white" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+
+  <h2 class="mb-4 fw-bold text-center text-gradient">👩‍💼 Manager Dashboard</h2>
+
+  <!-- Summary Cards -->
+  <div class="row g-4 mb-5">
+    <!-- Team Members -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card h-100 shadow border-0 text-center bg-gradient-team text-white p-4 rounded-4">
+        <i class="bi bi-people-fill display-4 mb-3"></i>
+        <h5>Team Members</h5>
+        <h2><%= @team_members.count %></h2>
+      </div>
+    </div>
+
+    <!-- Pending Leave Requests -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card h-100 shadow border-0 text-center bg-gradient-pending text-white p-4 rounded-4">
+        <i class="bi bi-clock-fill display-4 mb-3"></i>
+        <h5>Pending Leave Requests</h5>
+        <h2>
+          <%= LeaveRequest.joins(:employee).where(status: 'pending', employees: { manager_id: current_user.id }).count %>
+        </h2>
+      </div>
+    </div>
+
+    <!-- Approved Leave Requests -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card h-100 shadow border-0 text-center bg-gradient-approved text-white p-4 rounded-4">
+        <i class="bi bi-check-circle-fill display-4 mb-3"></i>
+        <h5>Approved Leave Requests</h5>
+        <h2>
+          <%= LeaveRequest.joins(:employee).where(status: 'approved', employees: { manager_id: current_user.id }).count %>
+        </h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <h3 class="mb-3 fw-semibold text-info">⚡ Quick Actions</h3>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <%= link_to my_team_path, class: "btn btn-success w-100 py-3 rounded-3 shadow hover-scale" do %>
+        <i class="bi bi-person-lines-fill"></i> View Teams
+      <% end %>
+    </div>
+
+    <div class="col-md-4">
+      <%= link_to leave_requests_path(status: 'pending'), class: "btn btn-warning w-100 py-3 rounded-3 shadow hover-scale" do %>
+        <i class="bi bi-check2-square"></i> Approve Leave Requests
+      <% end %>
+    </div>
+
+    <div class="col-md-4">
+      <%= link_to announcements_path, class: "btn btn-info w-100 py-3 rounded-3 shadow text-white hover-scale" do %>
+        <i class="bi bi-megaphone-fill"></i> Manage Announcements
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Styles -->
+<style>
+  .hover-scale:hover {
+    transform: scale(1.05);
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #e75480, #6f42c1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bg-gradient-team {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+  }
+
+  .bg-gradient-pending {
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+  }
+
+  .bg-gradient-approved {
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+  }
+</style>

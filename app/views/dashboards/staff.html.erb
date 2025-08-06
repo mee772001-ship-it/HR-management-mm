@@ -1,0 +1,115 @@
+<%# app/views/dashboards/staff.html.erb %>
+
+<% if @leave_request&.errors&.any? %>
+  <div class="alert alert-danger">
+    <h4><%= pluralize(@leave_request.errors.count, "error") %> prevented this leave request from saving:</h4>
+    <ul>
+      <% @leave_request.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<div class="container my-5" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+  <h2 class="text-info mb-4 fw-bold">Welcome, <%= current_user.email %>!</h2>
+
+  <!-- 🌈 Compact Colorful Quick Actions -->
+<div class="card bg-dark bg-opacity-75 text-white shadow rounded mb-4">
+  <div class="card-body">
+    <h5 class="fw-bold text-pink mb-4">
+      <i class="bi bi-lightning-charge me-2"></i> Quick Actions
+    </h5>
+
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+      <%= link_to edit_own_employee_profile_path, class: "quick-action-card card-pink" do %>
+        <i class="bi bi-person-circle icon"></i>
+        <span>My Profile</span>
+      <% end %>
+
+      <%= link_to new_leave_request_path, class: "quick-action-card card-purple" do %>
+        <i class="bi bi-calendar-plus icon"></i>
+        <span>Request Leave</span>
+      <% end %>
+
+      <%= link_to announcements_path, class: "quick-action-card card-teal" do %>
+        <i class="bi bi-megaphone-fill icon"></i>
+        <span>Announcements</span>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+
+<style>
+  .text-pink {
+    color: #ff79a8;
+  }
+
+  .quick-action-card {
+    width: 250px;
+    height: 150px;
+    border-radius: 16px;
+    padding: 15px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+  }
+
+  .quick-action-card .icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .quick-action-card span {
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  /* Individual Card Colors */
+  .card-pink {
+    background: linear-gradient(135deg, #ff8ca8, #ff2e6f);
+  }
+
+  .card-pink:hover {
+    background: linear-gradient(135deg, #ff2e6f, #ff8ca8);
+    transform: scale(1.05);
+  }
+
+  .card-purple {
+    background: linear-gradient(135deg, #c084fc, #9333ea);
+  }
+
+  .card-purple:hover {
+    background: linear-gradient(135deg, #9333ea, #c084fc);
+    transform: scale(1.05);
+  }
+
+  .card-teal {
+    background: linear-gradient(135deg, #4bd6c7, #1abc9c);
+  }
+
+  .card-teal:hover {
+    background: linear-gradient(135deg, #1abc9c, #4bd6c7);
+    transform: scale(1.05);
+  }
+</style>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const leaveForm = document.getElementById("leave-request-form");
+    if (leaveForm) {
+      leaveForm.addEventListener("submit", function (event) {
+        alert("Leave request form submitted!");
+      });
+    }
+  });
+</script>

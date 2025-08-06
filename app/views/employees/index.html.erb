@@ -1,0 +1,281 @@
+<% content_for :title, "Employees" %>
+
+<style>
+  body {
+    background-color: #000 !important;
+    color: #fff;
+  }
+
+  .employees-container {
+    background-color: #000 !important;
+    padding: 30px 40px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: none;
+    margin: 40px auto;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  h3.section-heading {
+    text-align: center;
+    font-weight: 700;
+    font-size: 32px;
+    color: #ff2e6f;
+    margin-bottom: 24px;
+  }
+  h3.section-heading span {
+    display: inline-block;
+    width: 40px;
+    border-bottom: 2px solid #ff8caa;
+    margin: 0 15px;
+    vertical-align: middle;
+  }
+
+  .top-buttons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .btn-new, .btn-assign, .search-button {
+    font-family: 'Courier New', monospace;
+    font-size: 15px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-assign {
+    background-color: transparent;
+    border: 2px solid #28a745;
+    color: #28a745;
+  }
+  .btn-assign:hover {
+    background-color: #28a745;
+    color: white;
+  }
+
+  .search-form {
+    margin-bottom: 24px;
+    display: flex;
+    gap: 8px;
+  }
+  .search-input {
+    flex-grow: 1;
+    padding: 10px 14px;
+    border: 1px solid #ff2e6f;
+    border-radius: 6px;
+    background-color: #111;
+    color: #fff;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+  }
+  .search-input::placeholder {
+    color: #bbb;
+  }
+
+  .search-button {
+    background-color: #ff2e6f;
+    color: white;
+  }
+  .search-button:hover {
+    background-color: #e82a64;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    background-color: #000 !important;
+  }
+
+  thead tr {
+    background-color: #ff2e6f;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+  thead th {
+    padding: 12px 15px;
+    text-align: left;
+    border: none;
+  }
+
+  tbody tr {
+    background-color: #111 !important;
+    color: #fff;
+    transition: background-color 0.3s ease;
+    border-radius: 8px;
+  }
+  tbody tr:hover {
+    background-color: #ff2e6f22;
+  }
+  tbody td {
+    padding: 14px 15px;
+    vertical-align: middle;
+    border: none;
+  }
+
+  .role-badge {
+    background-color: #ff2e6f;
+    color: #fff;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 15px;
+    display: inline-block;
+    min-width: 80px;
+    text-align: center;
+  }
+
+  .action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .btn-show, .btn-edit, .btn-delete {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.3s ease;
+    font-family: 'Courier New', monospace;
+    text-decoration: none;
+    user-select: none;
+  }
+
+  .btn-show { background-color: #4a90e2; }
+  .btn-show:hover { background-color: #3c78c6; }
+
+  .btn-edit { background-color: #ff2e6f; }
+  .btn-edit:hover { background-color: #e82a64; }
+
+  .btn-delete { background-color: #cc224e; }
+  .btn-delete:hover { background-color: #a31a3e; }
+
+  .btn-back {
+    background-color: transparent;
+    color: #ccc;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    font-family: 'Courier New', monospace;
+    margin-top: 24px;
+  }
+  .btn-back:hover {
+    background-color: #ff2e6f;
+    color: #fff;
+    border-color: #ff2e6f;
+  }
+
+  .btn-back i {
+    font-size: 18px;
+  }
+</style>
+
+<div class="employees-container">
+  <h3 class="section-heading">
+    Binarylab HR <span></span> Employees
+  </h3>
+
+  <% if current_user.admin? || current_user.manager? %>
+    <div style="display: flex; gap: 20px; margin-bottom: 24px; flex-wrap: wrap;">
+      <div style="background-color:#111; padding:12px 20px; border-radius:8px; font-weight:700; border-left: 6px solid #28a745;">
+        Active: <%= @status_counts[:active] %>
+      </div>
+      <div style="background-color:#111; padding:12px 20px; border-radius:8px; font-weight:700; border-left: 6px solid #ffc107;">
+        Resigned: <%= @status_counts[:resigned] %>
+      </div>
+      <div style="background-color:#111; padding:12px 20px; border-radius:8px; font-weight:700; border-left: 6px solid #dc3545;">
+        Fired: <%= @status_counts[:fired] %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if current_user.admin? %>
+    <div class="top-buttons">
+      <%= link_to "Assign Project", new_assignment_path, class: "btn-assign" %>
+    </div>
+  <% end %>
+
+  <%= form_with url: employees_path, method: :get, local: true, class: "search-form" do |f| %>
+    <%= f.text_field :search, value: params[:search], placeholder: "Search employees...", class: "search-input" %>
+    <%= f.submit "Search", class: "search-button" %>
+  <% end %>
+
+  <table>
+    <thead>
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Position</th>
+    <% if current_user.staff? %>
+      <th>Primary Phone</th>
+      <th>Secondary Phone</th>
+    <% end %>
+    <th>Status</th>
+    <% unless current_user.staff? %> <!-- Only show Actions column if NOT staff -->
+      <th>Actions</th>
+    <% end %>
+  </tr>
+</thead>
+
+   <tbody>
+  <% @employees.each do |employee| %>
+    <tr>
+      <td><%= employee.name %></td>
+      <td><%= employee.email %></td>
+      <td><%= employee.position %></td>
+      <% if current_user.staff?  %>
+        <td><%= employee.primary_phone.presence || "-" %></td>
+        <td><%= employee.secondary_phone.presence || "-" %></td>
+      <% end %>
+      <td><%= employee.status.titleize %></td>
+      <% unless current_user.staff? %>
+        <td>
+          <div class="action-buttons">
+            <%= link_to 'Show', employee_path(employee), class: "btn-show" %>
+            <% if current_user.admin? %>
+              <%= link_to 'Edit', edit_employee_path(employee), class: "btn-edit" %>
+              <%= button_to 'Delete', employee_path(employee), method: :delete, data: { confirm: "Are you sure?" }, class: "btn-delete" %>
+            <% end %>
+          </div>
+        </td>
+      <% end %>
+    </tr>
+  <% end %>
+</tbody>
+
+  </table>
+
+  <button type="button" class="btn-back" onclick="history.back();">
+    <i class="bi bi-arrow-left-circle"></i> Back
+  </button>
+</div>

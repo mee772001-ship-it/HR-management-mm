@@ -1,0 +1,119 @@
+<style>
+  /* Entire page background */
+  body, html {
+    background-color: #000000 !important;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    padding: 0;
+  }
+
+  .leave-request-container {
+    background-color: #000000;  /* full black container */
+    padding: 30px 40px;
+    border-radius: 12px;
+    max-width: 500px;
+    margin: 40px auto;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  .leave-request-container h2 {
+    color: #ff2e6f;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  label.form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #d6d6d6;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1.5px solid #ff2e6f;
+    background-color: #000000; /* pure black inputs */
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 18px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+  }
+  .form-control:focus {
+    outline: none;
+    border-color: #e82a64;
+    background-color: #000000; /* keep black on focus as well */
+  }
+
+  .btn-primary {
+    background-color: #ff2e6f;
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+  }
+  .btn-primary:hover {
+    background-color: #e82a64;
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    border: 2px solid #ff2e6f;
+    color: #ff2e6f;
+    padding: 10px 22px;
+    font-family: 'Courier New', monospace;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 10px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+  }
+  .btn-secondary:hover {
+    background-color:  #ff2e6f;
+    color: #fff;
+  }
+</style>
+
+
+<div class="leave-request-container">
+  <h2>Edit Leave Request</h2>
+
+  <%= form_with model: @leave_request, local: true, html: { multipart: true } do |f| %>
+    <div>
+      <%= f.label :start_date, class: "form-label" %>
+      <%= f.date_field :start_date, class: "form-control" %>
+    </div>
+
+    <div>
+      <%= f.label :end_date, class: "form-label" %>
+      <%= f.date_field :end_date, class: "form-control" %>
+    </div>
+
+    <div>
+      <%= f.label :reason, class: "form-label" %>
+      <%= f.text_area :reason, class: "form-control", rows: 4 %>
+    </div>
+
+    <div>
+      <%= f.label :documents, "Attach Supporting Files", class: "form-label" %>
+      <%= f.file_field :documents, multiple: true, direct_upload: true, class: "form-control" %>
+    </div>
+
+    <%= f.submit "Update Leave Request", class: "btn-primary" %>
+    <%= link_to "Back", leave_requests_path, class: "btn-secondary" %>
+  <% end %>
+</div>

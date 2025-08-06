@@ -1,0 +1,9 @@
+<h2>Dear <%= @employee.name %>,</h2>
+
+<p>Your salary record has been updated in the system.</p>
+
+<p><strong>Amount:</strong> $<%= number_with_precision(@salary.amount, precision: 2) %></p>
+<p><strong>Effective Date:</strong> <%= @salary.effective_date.strftime("%B %d, %Y") %></p>
+<p><strong>Notes:</strong> <%= @salary.notes.presence || "N/A" %></p>
+
+<p>Regards,<br>HR Team</p>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sign In - BinaryLab</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+   html, body {
+  height: 100%;
+  margin: 0;
+  background-color: #0e1732;
+  font-family: 'Courier New', Courier, monospace;
+  color: #fff;
+  position: relative;
+}
+
+.login-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #131b36;
+  padding: 40px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+}
+
+
+    .login-container h2 {
+      color: #ff2e6f;
+      font-size: 28px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    label {
+      color: #d6d6d6;
+      font-size: 14px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      background-color: #1f294a;
+      border: 1px solid #ff2e6f;
+      border-radius: 6px;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #ff2e6f;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #e82a64;
+    }
+
+    .link {
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .link a {
+      color: #ccc;
+      font-size: 13px;
+      text-decoration: underline;
+    }
+
+    /* Optional: smooth animation for hover effect */
+    input[type="submit"],
+    .link a {
+      transition: background-color 0.3s, color 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+   
+   <h3 style="text-align:center; font-weight: 700; font-size: 32px; color: #ff2e6f; white-space: nowrap;">
+  Binarylab HR
+  <span style="display: inline-block; width: 10px; border-bottom: 2px solid #ff8caa; margin: 0 15px; vertical-align: middle;"></span>
+  Sign In
+</h3>
+
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <div>
+        <%= f.label :email %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+      </div>
+
+      <div>
+        <%= f.label :password %>
+        <%= f.password_field :password, autocomplete: "current-password" %>
+      </div>
+
+      <% if devise_mapping.rememberable? -%>
+        <div>
+          <%= f.check_box :remember_me %>
+          <%= f.label :remember_me %>
+        </div>
+      <% end -%>
+
+      <div>
+        <%= f.submit "Sign in" %>
+      </div>
+    <% end %>
+
+    <div class="link"><%= link_to "Forgot your password?", new_user_password_path %></div>
+  
+  </div>
+</body>
+</html>

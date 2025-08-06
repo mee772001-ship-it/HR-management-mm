@@ -1,0 +1,215 @@
+<style>
+  body {
+    background-color: #000000;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  .form-container {
+    background-color: #000000;
+    padding: 30px 40px;
+    border-radius: 12px;
+    max-width: 900px;
+    margin: 40px auto;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  .form-container label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #d6d6d6;
+    font-size: 14px;
+  }
+
+  .form-container input[type="text"],
+  .form-container input[type="email"],
+  .form-container input[type="date"],
+  .form-container input[type="number"],
+  .form-container select,
+  .form-container textarea,
+  .form-container input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #000000;
+    border: 1px solid #ff2e6f;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 20px;
+    resize: vertical;
+  }
+
+  .form-container textarea {
+    min-height: 80px;
+  }
+
+  .btn-primary {
+    background-color: #ff2e6f;
+    border: none;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    transition: background-color 0.3s ease;
+  }
+  .btn-primary:hover {
+    background-color: #e82a64;
+  }
+  .btn-secondary {
+    background-color: transparent;
+    border: 2px solid #ff2e6f;
+    color: #ff2e6f;
+    padding: 10px 22px;
+    font-family: 'Courier New', monospace;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 10px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+  }
+  .btn-secondary:hover {
+    background-color: #ff2e6f;
+    color: #fff;
+  }
+</style>
+
+<div class="form-container">
+  <% if @employee.errors.any? %>
+  <div style="background-color: #330011; padding: 15px; border-radius: 8px; margin-bottom: 25px; color: #ff2e6f; font-family: 'Courier New', monospace;">
+    <h4><%= pluralize(@employee.errors.count, "error") %> prohibited this employee from being saved:</h4>
+    <ul>
+      <% @employee.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+  <%= form_with model: @employee, local: true do |f| %>
+
+    <!--<div>
+      <%= f.label :user_id, "User" %>
+      <%= f.collection_select :user_id, User.all, :id, :email, prompt: "Select User" %>
+    </div>
+
+    <div>
+      <%= f.label :name %>
+      <%= f.text_field :name, required: true %>
+    </div>
+
+    <div>
+      <%= f.label :email %>
+      <%= f.email_field :email, required: true %>
+    </div>
+
+    <div>
+      <%= f.label :nrc %>
+      <%= f.text_field :nrc, placeholder: "e.g. 12/PaKaNa(N)123456", pattern: '\d{1,2}/[A-Za-z]{3,7}\([NnRrOoPp]\)\d{6}', title: 'e.g. 12/PaKaNa(N)123456' %>
+    </div>
+
+    <div>
+      <%= f.label :primary_phone %>
+      <%= f.text_field :primary_phone, maxlength: 11, pattern: '\d{7,11}', title: 'Enter 7–11 digit phone number' %>
+    </div>
+
+    <div>
+      <%= f.label :secondary_phone %>
+      <%= f.text_field :secondary_phone, maxlength: 11, pattern: '\d{7,11}', title: 'Enter 7–11 digit phone number' %>
+    </div>
+
+    <div>
+      <%= f.label :date_of_birth %>
+      <%= f.date_field :date_of_birth %>
+    </div>
+
+    <div>
+      <%= f.label :permenant_address %>
+      <%= f.text_area :permenant_address %>
+    </div>
+
+    <div>
+      <%= f.label :current_address %>
+      <%= f.text_area :current_address %>
+    </div>-->
+   
+
+    <div>
+      <%= f.label :name %>
+      <%= f.text_field :name, required: true %>
+    </div>
+     <div>
+      <%= f.label :user_id, "Email" %>
+      <%= f.collection_select :user_id, User.all, :id, :email, prompt: "Select User Email" %>
+    </div>
+     <div>
+      <%= f.label :manager_id, "Manager" %>
+      <%= f.collection_select :manager_id, User.where(role: "manager"), :id, :email, prompt: "Select Manager" %>
+    </div>
+
+    <div>
+      <%= f.label :status, "Employment Status" %>
+      <%= f.select :status, Employee.statuses.keys.map { |s| [s.titleize, s] }, {}, class: "form-control" %>
+    </div>
+
+    <div>
+      <%= f.label :department %>
+      <%= f.text_field :department %>
+    </div>
+
+    <div>
+      <%= f.label :position %>
+      <%= f.text_field :position %>
+    </div>
+
+    <div>
+      <%= f.label :joined_date %>
+      <%= f.date_field :joined_date %>
+    </div>
+
+    <div>
+      <%= f.label :probation_end_date %>
+      <%= f.date_field :probation_end_date %>
+    </div>
+
+    <div>
+      <%= f.label :left_date %>
+      <%= f.date_field :left_date %>
+    </div>
+
+    <div>
+      <%= f.label :probation_salary %>
+      <%= f.number_field :probation_salary, step: 0.01 %>
+    </div>
+
+    <div>
+      <%= f.label :current_salary %>
+      <%= f.number_field :current_salary, step: 0.01 %>
+    </div>
+
+    <div>
+      <%= f.label :notes %>
+      <%= f.text_area :notes %>
+    </div>
+
+    <div>
+      <%= f.label :documents, "Upload Attachments" %>
+      <%= f.file_field :documents, multiple: true, direct_upload: true %>
+    </div>
+
+   
+    <%= f.submit "Save", class: "btn-primary" %>
+      <%= link_to "Back", employees_path, class: "btn-secondary" %>
+  <% end %>
+</div>

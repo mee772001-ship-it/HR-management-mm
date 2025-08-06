@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up - BinaryLab HR</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      background: linear-gradient(135deg, #0e1732 0%, #121c28 100%);
+      font-family: 'Courier New', Courier, monospace;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #16202fcc;
+      backdrop-filter: saturate(180%) blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    nav .logo {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      animation: bounce 2.5s infinite ease-in-out;
+    }
+
+    nav .logo svg {
+      width: 40px;
+      height: 40px;
+      margin-right: 10px;
+      filter: drop-shadow(0 0 3px #ff3366);
+      transition: transform 0.3s ease;
+    }
+
+    nav .logo:hover svg {
+      transform: rotate(10deg) scale(1.1);
+    }
+
+    nav .logo span {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #ff3366;
+      letter-spacing: 1.2px;
+      user-select: none;
+    }
+
+    nav .cta-btn {
+      background-color: #b7274f;
+      color: #fff;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1em;
+      text-decoration: none;
+      transition: background-color 0.35s ease, box-shadow 0.35s ease;
+      box-shadow: 0 6px 12px rgba(183, 39, 79, 0.4);
+      animation: fadeInUp 1.2s ease forwards;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    nav .cta-btn:hover {
+      background-color: #ff3366;
+      box-shadow: 0 8px 20px rgba(255, 51, 102, 0.6);
+    }
+
+    /* Signup Form Container */
+   .signup-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #131b36;
+  padding: 40px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+}
+
+
+
+    .signup-container h2,h3 {
+      color: #ff2e6f;
+      font-size: 28px;
+      margin-bottom: 20px;
+      text-align: center;
+      user-select: none;
+    }
+
+    label {
+      color: #d6d6d6;
+      font-size: 14px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      background-color: #1f294a;
+      border: 1px solid #ff2e6f;
+      border-radius: 6px;
+      color: #fff;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #ff2e6f;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #e82a64;
+    }
+
+    .link {
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .link a {
+      color: #ccc;
+      font-size: 13px;
+      text-decoration: underline;
+      user-select: text;
+    }
+
+    /* Center the form vertically and horizontally */
+    main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 80px); /* full viewport minus navbar/footer */
+      padding: 20px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #16202fcc;
+      padding: 25px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.95em;
+      user-select: none;
+      color: #b0b7c3;
+    }
+
+    footer a.brief-us {
+      color: #ff3366;
+      font-weight: 700;
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 3px;
+      transition: color 0.3s ease;
+      user-select: text;
+    }
+
+    footer a.brief-us::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: #ff3366;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+
+    footer a.brief-us:hover {
+      color: #ff5b7f;
+    }
+
+    footer a.brief-us:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      nav {
+        padding: 15px 20px;
+      }
+      .signup-container {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+ 
+  <!-- Main content: Signup form -->
+  <main role="main" aria-label="User registration form">
+    <div class="signup-container">
+      <h2>Welcome to Binary Lab</h2>
+      <hr>
+      <h3>Sign Up</h3>
+
+      <%= form_for(@resource, as: @resource_name, url: registration_path(@resource_name)) do |f| %>
+  <div>
+    <%= f.label :email %>
+    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+  </div>
+
+  <div>
+    <%= f.label :password %>
+    <%= f.password_field :password, autocomplete: "new-password" %>
+  </div>
+
+  <div>
+    <%= f.label :password_confirmation %>
+    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+  </div>
+
+  <div>
+    <%= f.submit "Sign up" %>
+  </div>
+<% end %>
+
+
+    <div class="link">
+  <%= link_to "Already have an account? Sign in", new_session_path(@resource_name) %>
+</div>
+    </div>
+  </main>
+
+  
+</body>
+</html>

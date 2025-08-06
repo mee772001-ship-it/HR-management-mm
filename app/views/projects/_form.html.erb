@@ -1,0 +1,125 @@
+<style>
+  body {
+    background-color: #000000; /* full black page background */
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace;
+    color: #fff;
+  }
+
+  .project-form-container {
+    max-width: 500px;
+    margin: 40px auto;
+    background-color: #000000; /* full black form background */
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #d6d6d6;
+    font-size: 14px;
+  }
+
+  input[type="date"],
+  input[type="text"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #000000; /* black inputs */
+    border: 1.5px solid #ff2e6f;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+  }
+  input[type="date"]:focus,
+  input[type="text"]:focus,
+  select:focus,
+  textarea:focus {
+    border-color: #e82a64;
+    outline: none;
+    background-color: #000000;
+  }
+
+  .btn-primary {
+    background-color: #ff2e6f;
+    border: none;
+    color: #fff;
+    padding: 12px 22px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+  }
+  .btn-primary:hover {
+    background-color: #e82a64;
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 12px 22px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 2px solid #ff2e6f;
+    color: #ff2e6f;
+    background-color: transparent;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-decoration: none;
+    margin-left: 15px;
+    vertical-align: middle;
+  }
+  .btn-secondary:hover {
+    background-color: #ff2e6f;
+    color: #000000;
+  }
+</style>
+
+<div class="project-form-container">
+  <%= form_with(model: project, local: true) do |form| %>
+    <div>
+      <%= form.label :name %>
+      <%= form.text_field :name, autofocus: true, autocomplete: "off" %>
+    </div>
+
+    <div>
+      <%= form.label :description %>
+      <%= form.text_area :description %>
+    </div>
+
+    <div>
+      <%= form.label :start_date %>
+      <%= form.date_field :start_date %>
+    </div>
+
+    <div>
+      <%= form.label :end_date %>
+      <%= form.date_field :end_date %>
+    </div>
+
+    <div>
+      <%= form.label :status %>
+      <%= form.select :status, options_for_select(['pending', 'active', 'completed', 'on hold'], project.status), prompt: "Select Status" %>
+    </div>
+
+    <div>
+      <%= form.submit "Save Project", class: "btn-primary" %>
+      <%= link_to "Back", projects_path, class: "btn-secondary" %>
+    </div>
+  <% end %>
+</div>

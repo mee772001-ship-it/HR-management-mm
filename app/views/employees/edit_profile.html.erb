@@ -1,0 +1,143 @@
+<%= content_for :title, "Edit My Profile" %>
+
+<style>
+  body {
+    background-color: #000;
+  }
+
+  .form-container {
+    max-width: 600px;
+    margin: 50px auto;
+    background-color: #131b36;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  .form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ff2e6f;
+    font-size: 28px;
+  }
+
+  .form-container label {
+    display: block;
+    margin: 10px 0 5px;
+    font-size: 14px;
+    color: #d6d6d6;
+  }
+
+  .form-container input[type="text"],
+  .form-container input[type="file"],
+  .form-container input[type="email"],
+  .form-container textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ff2e6f;
+    background-color: #1f294a;
+    color: #fff;
+    margin-bottom: 15px;
+  }
+
+  .form-container input[type="submit"] {
+    background-color: #ff2e6f;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  .form-container input[type="submit"]:hover {
+    background-color: #e82a64;
+  }
+
+  .flash-message {
+    max-width: 600px;
+    margin: 10px auto;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-family: 'Courier New';
+  }
+
+  .notice {
+    background-color: #22c55e;
+    color: black;
+  }
+
+  .alert {
+    background-color: #ef4444;
+    color: white;
+  }
+
+  .btn-link {
+    display: inline-block;
+    margin: 20px auto 0;
+    text-align: center;
+    color: #ccc;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .btn-link:hover {
+    color: #ff2e6f;
+  }
+</style>
+
+<% if flash[:notice] %>
+  <div class="flash-message notice"><%= flash[:notice] %></div>
+<% elsif flash[:alert] %>
+  <div class="flash-message alert"><%= flash[:alert] %></div>
+<% end %>
+
+<% if @employee.errors.any? %>
+  <div class="flash-message alert">
+    <p><strong><%= pluralize(@employee.errors.count, "error") %> prohibited this profile from being saved:</strong></p>
+    <ul>
+      <% @employee.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<div class="form-container">
+  <h2>Update My Profile</h2>
+
+  <%= form_with model: @employee, url: update_my_profile_path, local: true, html: { multipart: true } do |f| %>
+    <%= f.label :name %>
+    <%= f.text_field :name, required: true %>
+
+    <%= f.label :email %>
+    <%= f.email_field :email, required: true %>
+
+    <%= f.label :primary_phone %>
+    <%= f.text_field :primary_phone %>
+
+    <%= f.label :secondary_phone %>
+    <%= f.text_field :secondary_phone %>
+
+    <%= f.label :permenant_address %>
+    <%= f.text_area :permenant_address %>
+
+    <%= f.label :current_address %>
+    <%= f.text_area :current_address %>
+
+    <%= f.label :documents, "Upload Documents" %>
+    <%= f.file_field :documents, multiple: true, direct_upload: true %>
+
+    <%= f.submit "Update Profile" %>
+  <% end %>
+
+  <div style="text-align: center;">
+    <%= link_to "Back to Dashboard", dashboard_path, class: "btn-link" %>
+  </div>
+</div>

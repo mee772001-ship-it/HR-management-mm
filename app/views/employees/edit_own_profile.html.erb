@@ -1,0 +1,215 @@
+<style>
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    padding: 0;
+  }
+  .form-container {
+    background-color: #000000; /* Changed to pure black */
+    color: #fff;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 0, 86, 0.4);
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  .form-container h5 {
+    color: #ff2e6f;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .form-container h5 i {
+    font-size: 1.4rem;
+    color: #ff2e6f;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #ff2e6f;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="date"] {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border: 1px solid #ff2e6f;
+    background-color: #1a1a1a; /* input background closer to black */
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+  }
+
+  input[readonly] {
+    background-color: #2a2a2a;
+    color: #aaa;
+  }
+
+  .row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .col-md-6 {
+    flex: 1 1 48%;
+    min-width: 200px;
+  }
+
+  .btn-update {
+    background-color: #ff2e6f;
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    padding: 12px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-update:hover {
+    background-color: #e82a64;
+  }
+
+  .alert-danger {
+    background-color: #cc224e;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  .alert-danger ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .alert-warning {
+    background-color: #ff2e6f88;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    max-width: 900px;
+    margin: 40px auto;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+  }
+  .btn-back {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 24px;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  border-radius: 10px;
+  border: 2px solid #ff2e6f;
+  background-color: transparent;
+  color: #ff2e6f;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-back:hover {
+  background-color: #ff2e6f;
+  color: #000;
+}
+
+</style>
+
+<% if @employee.present? %>
+  <div class="form-container">
+    <h5><i class="bi bi-pencil-square"></i> Edit Your Employee Profile</h5>
+
+    <%= form_with model: @employee, url: update_own_employee_profile_path, local: true do |f| %>
+
+      <% if @employee.errors.any? %>
+        <div class="alert-danger">
+          <ul>
+            <% @employee.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="row">
+        <div class="col-md-6">
+          <%= f.label :name %>
+          <%= f.text_field :name %>
+        </div>
+
+        <div class="col-md-6">
+          <%= f.label :email %>
+          <%= f.email_field :email, readonly: true %>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <%= f.label :position %>
+          <%= f.text_field :position, readonly: true %>
+        </div>
+
+        <div class="col-md-6">
+          <%= f.label :department %>
+          <%= f.text_field :department %>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <%= f.label :primary_phone, "Primary Phone Number" %>
+          <%= f.text_field :primary_phone, maxlength: 11, pattern: '\d{7,11}', title: "Please enter 7 to 11 digits only" %>
+        </div>
+        <div class="col-md-6">
+          <%= f.label :secondary_phone, "Secondary Phone Number" %>
+          <%= f.text_field :secondary_phone, maxlength: 11, pattern: '\d{7,11}', title: "Please enter 7 to 11 digits only" %>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <%= f.label :nrc %>
+          <%= f.text_field :nrc, pattern: '^\d{1,2}\/[A-Za-z]{3,7}\([A-Za-z]\)\d{6}$', title: 'Format: 12/LaKaNa(N)123456' %>
+        </div>
+        <div class="col-md-6">
+          <%= f.label :date_of_birth %>
+          <%= f.date_field :date_of_birth %>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <%= f.label :permenant_address, "Permanent Address" %>
+          <%= f.text_field :permenant_address %>
+        </div>
+        <div class="col-md-6">
+          <%= f.label :current_address, "Current Address" %>
+          <%= f.text_field :current_address %>
+        </div>
+      </div>
+
+      <%= f.submit "Update Info", class: "btn-update" %>
+     
+
+<%= link_to "Back", staff_dashboard_path, class: "btn-back" %>
+
+    <% end %>
+  </div>
+<% else %>
+  <p class="alert-warning">You do not have an assigned employee profile yet.</p>
+<% end %>

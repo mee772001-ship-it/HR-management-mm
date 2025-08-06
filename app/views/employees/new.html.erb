@@ -1,0 +1,15 @@
+<h1>New Employee</h1>
+
+<%= render 'form' %>
+
+<%= link_to 'Back', employees_path, class: "btn btn-secondary mt-3" %>
+<% if @employee.errors.any? %>
+  <div class="alert alert-danger">
+    <h4><%= pluralize(@employee.errors.count, "error") %> prohibited this employee from being saved:</h4>
+    <ul>
+      <% @employee.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
